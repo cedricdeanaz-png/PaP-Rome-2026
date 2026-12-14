@@ -8,6 +8,12 @@
 .tbtn::before{content:"";border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
 .tbtn:hover{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .timer.run{border-color:var(--rome);box-shadow:0 0 0 3px var(--rome-soft),0 8px 26px rgba(0,0,0,.2)}
+.mag .maglist li,.mag .maglist li.magcard{grid-template-columns:210px 1fr}@media (max-width:620px){.mag .maglist li,.mag .maglist li.magcard{grid-template-columns:1fr}}
+#presBtn{margin:0 2px 0 auto;align-self:center;flex:none;background:var(--rome);color:#fff;border:0;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+body.pres .masthead,body.pres #idbar,body.pres footer{display:none}
+body.pres main{zoom:1.2}
+nav.tabs button[role=tab]{padding-left:10px;padding-right:10px}
+body.pres #presBtn{background:var(--navy)}
 </style>
 </head>
 <body>
@@ -402,6 +408,7 @@ table.mx.rot tr.rp td{color:var(--muted);font-style:italic}
     <button role="tab" data-v="j2a">Mardi après-midi<small>Déposer, concevoir</small></button>
     <button role="tab" data-v="magistere">Fil rouge Magistère<small>Activités du Temps 3</small></button>
     <button role="tab" data-v="outils">Outils<small>Minuteur, groupes</small></button>
+    <button type="button" id="presBtn" title="Masque le bandeau et agrandit le texte pour la projection">Mode présentation</button>
   </div>
 </nav>
 <div id="idbar" class="idwrap"></div>
@@ -475,14 +482,6 @@ table.mx.rot tr.rp td{color:var(--muted);font-style:italic}
     </div>
   </div>
 
-  <div class="panel">
-    <h3>Matériel à prévoir</h3>
-    <div class="cols">
-      <ul class="plain"><li>Salle organisée en îlots</li><li>Vidéoprojecteur, ce site ouvert</li><li>Paperboards, feutres, post-it de 3 couleurs</li></ul>
-      <ul class="plain"><li><b>Un ordinateur par binôme minimum, identifiants Magistère testés</b></li><li>Plans de classe A3 vierges</li><li>Une étiquette « Stop ! » par participant (théâtre-forum)</li></ul>
-      <ul class="plain"><li>Fiches séance déposées sur Magistère avant Rome</li><li>Règlement intérieur de 2 ou 3 établissements de la zone</li><li>Lien Open Badge Passport de l'espace AEFE</li></ul>
-    </div>
-  </div>
 </section>
 
 <!-- ===================== JOUR 1 MATIN ===================== -->
@@ -1776,6 +1775,10 @@ paint();
 /* Durées cliquables : lancent le minuteur */
 $$("ol.steps li>span>b").forEach(b=>{const m=b.textContent.match(/(\d+)\s*min/);if(!m)return;const t=el("button",{type:"button",class:"tbtn",title:`Lancer le minuteur : ${m[1]} min`},esc(b.textContent));t.addEventListener("click",()=>{startTimer(+m[1]);$("#timer").classList.add("run")});b.replaceWith(t)});
 $("#tgo").addEventListener("click",()=>setTimeout(()=>$("#timer").classList.toggle("run",!!tIv),0));$("#treset").addEventListener("click",()=>$("#timer").classList.remove("run"));
+
+/* Mode présentation : bandeau masqué, texte agrandi, plein écran */
+$("#presBtn").addEventListener("click",()=>{const on=document.body.classList.toggle("pres");$("#presBtn").textContent=on?"Quitter la présentation":"Mode présentation";try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}window.scrollTo(0,0)});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("pres")){document.body.classList.remove("pres");$("#presBtn").textContent="Mode présentation"}});
 </script>
 
 </body>
