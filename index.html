@@ -15,6 +15,10 @@ body.pres main{zoom:1.2}
 nav.tabs button[role=tab]{padding-left:10px;padding-right:10px}
 body.pres #presBtn{background:var(--navy)}
 .dayhead ol.steps li::before{color:#ffd2b5}
+.maglink{display:inline-flex;align-items:center;gap:6px;background:var(--mag);color:#fff!important;text-decoration:none;border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.maglink::after{content:"↗"}
+.maglink:hover{filter:brightness(1.12)}
+.mag>h4{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 </style>
 </head>
 <body>
@@ -1774,6 +1778,11 @@ $("#tgo").addEventListener("click",()=>setTimeout(()=>$("#timer").classList.togg
 /* Mode présentation : bandeau masqué, texte agrandi, plein écran */
 $("#presBtn").addEventListener("click",()=>{const on=document.body.classList.toggle("pres");$("#presBtn").textContent=on?"Quitter la présentation":"Mode présentation";try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}window.scrollTo(0,0)});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("pres")){document.body.classList.remove("pres");$("#presBtn").textContent="Mode présentation"}});
+
+/* Liens vers le parcours Magistère (nouvel onglet) */
+const MAG_URL="https://aefe.magistere.apps.education.fr/course/view.php?id=2123";
+$$(".mag>h4").forEach(h=>h.appendChild(el("a",{class:"maglink",href:MAG_URL,target:"_blank",rel:"noopener"},"Ouvrir Magistère")));
+{const t=$("#idbar .idbar")||$("#idbar");if(t)t.appendChild(el("a",{class:"maglink",href:MAG_URL,target:"_blank",rel:"noopener",style:"margin-left:auto"},"Ouvrir le parcours Magistère"))}
 </script>
 
 </body>
