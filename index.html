@@ -2129,7 +2129,7 @@ function syncIdUI(){const s=$("#idNom"),o=$("#idNomAutre"),n=ME.nom;if(!s)return
 function setNom(v){store.set("nom",(v||"").trim());store.set("grpTs",0);syncIdUI();applyGroups();sendPresence()}
 function applyGroups(){const m=$("#idMates");if(!m)return;const n=ME.nom;const g=GROUPS&&n?(GROUPS.groups||[]).find(x=>(x.m||[]).includes(n)):null;
   if(g&&GROUPS.ts!==store.get("grpTs",0)){store.set("groupe",g.n);store.set("grpTs",GROUPS.ts);const f=$("#idGroupe");if(f)f.value=g.n;const b=f&&f.closest(".idbar");if(b){b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),2500)}}
-  const show=g&&ME.groupe===g.n;m.hidden=!show;if(show){const o=g.m.filter(x=>x!==n);m.textContent=o.length?`Avec ${o.join(", ")}`:"Seul dans ce groupe"}
+  const show=g&&ME.groupe===g.n;m.hidden=!show;if(show){const f=$("#idGroupe");if(f&&f.value!==g.n)f.value=g.n}if(show){const o=g.m.filter(x=>x!==n);m.textContent=o.length?`Avec ${o.join(", ")}`:"Seul dans ce groupe"}
   if(window.drawClasse)window.drawClasse()}
 
 W.classe=(w)=>{const st=store.get("classe",{abs:[],extra:[],label:"",groups:null,drawn:[]});const save=()=>store.set("classe",st);
